@@ -80,7 +80,7 @@ The Java service then points `FeastOnlineClient` at `http://localhost:6566`.
 ## Run locally (without Docker)
 
 ```bash
-cd feast
+cd feast-loader
 pip install -r requirements.txt
 FEATURES_HOME=/abs/path/to/Features python loader.py --verify   # load + read-back
 cd feature_repo && feast serve -h 0.0.0.0 -p 6566               # serve
