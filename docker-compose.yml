@@ -1,0 +1,24 @@
+# Run the Feast feature store locally.
+#
+#   FEATURES_HOME=/abs/path/to/Features docker compose up --build
+#
+# Mounts your local CSV tree read-only, loads it, and serves the online store
+# on http://localhost:6566 (POST /get-online-features) for the Java service.
+services:
+  feast:
+    build: .
+    ports:
+      - "6566:6566"
+    environment:
+      FEATURES_HOME: /data/features
+      FEAST_DATA_DIR: /app/feature_repo/data
+      # EVENT_TIMESTAMP: "2026-07-07T00:00:00Z"   # optional: pin the load timestamp
+    volumes:
+      # Point FEATURES_HOME (host) at the directory that contains
+      # CustomerFeatures/, MerchantFeatures/, ... sub-directories.
+      - "${FEATURES_HOME:-./features}:/data/features:ro"
+      # Persist the materialized online store + registry across restarts.
+      - feast-data:/app/feature_repo/data
+
+volumes:
+  feast-data:

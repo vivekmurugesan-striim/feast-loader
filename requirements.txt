@@ -1,0 +1,4 @@
+feast==0.40.1
+pandas==2.2.2
+pyarrow==16.1.0
+uvicorn==0.30.1

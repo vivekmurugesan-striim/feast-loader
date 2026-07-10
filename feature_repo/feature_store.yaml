@@ -1,0 +1,10 @@
+project: fraud
+provider: local
+# Registry and online store live under FEAST_DATA_DIR (default: ./data).
+registry: data/registry.db
+online_store:
+  type: sqlite
+  path: data/online_store.db
+offline_store:
+  type: file
+entity_key_serialization_version: 2
